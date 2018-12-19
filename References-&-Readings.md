@@ -1,1 +1,1 @@
-[Introduction to Docker](https://crunchytechbytz.wordpress.com/2018/01/23/introduction-to-docker/)
+1. [Introduction to Docker](https://crunchytechbytz.wordpress.com/2018/01/23/introduction-to-docker/)
