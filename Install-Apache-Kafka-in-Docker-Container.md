@@ -11,7 +11,7 @@ Kafka is highly used in mircoservices and have great value in setting up on dock
 ### Procedure:
 1. First Step is to create the bridge network to enable communication between Kafka & Zookeeper
 
-`$ docker network create kafka-net`
+   `$ docker network create kafka-net`
 
 2. Then download and run zookeeper from docker hub
 
@@ -25,7 +25,10 @@ Kafka is highly used in mircoservices and have great value in setting up on dock
 
 5. Now lets create a topic to validate if kafka is running fine
 
-`$ docker run --rm --network kafka-net ches/kafka \kafka-topics.sh --create --topic USER_CREATED_TOPIC --replication-factor 1 --partitions 1 --zookeeper zookeeper:2181`
+   `$ docker run --rm --network kafka-net ches/kafka \kafka-topics.sh --create --topic USER_CREATED_TOPIC --replication-factor 1 --partitions 1 --zookeeper zookeeper:2181`
+
+   view list of topics:
+   `docker run --rm --network kafka-net ches/kafka \kafka-topics.sh --list --zookeeper zookeeper:2181`
 
 6. In separate terminal, use the below command to start the producer console. Issue below command to produce message to the “USER_CREATED_TOPIC” topic (created in above step):
 
