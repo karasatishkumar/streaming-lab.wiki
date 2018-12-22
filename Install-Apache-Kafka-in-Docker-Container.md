@@ -15,11 +15,11 @@ Kafka is highly used in mircoservices and have great value in setting up on dock
 
 2. Then download and run zookeeper from docker hub
 
-  `$ docker run -d --name zookeeper --network kafka-net zookeeper:latest`
+   `$ docker run -d --name zookeeper --network kafka-net zookeeper:latest`
 
 3. After setting up the container for zookeeper, next pull the image of Apache Kafka from docker hub. For this purpose, we will use ches/kafka repository using command
 
-  `$ docker run -d --name kafka --network kafka-net --env ZOOKEEPER_IP=zookeeper ches/kafka`
+   `$ docker run -d --name kafka --network kafka-net --env ZOOKEEPER_IP=zookeeper ches/kafka`
 
 4. Once kafka container is set up, check if both containers are running using command docker ps
 
