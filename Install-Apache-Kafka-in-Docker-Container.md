@@ -15,11 +15,11 @@ Kafka is highly used in mircoservices and have great value in setting up on dock
 
 2. Then download and run zookeeper from docker hub
 
-`$ docker run -d --name zookeeper --network kafka-net zookeeper:latest`
+  `$ docker run -d --name zookeeper --network kafka-net zookeeper:latest`
 
 3. After setting up the container for zookeeper, next pull the image of Apache Kafka from docker hub. For this purpose, we will use ches/kafka repository using command
 
-`$ docker run -d --name kafka --network kafka-net --env ZOOKEEPER_IP=zookeeper ches/kafka`
+  `$ docker run -d --name kafka --network kafka-net --env ZOOKEEPER_IP=zookeeper ches/kafka`
 
 4. Once kafka container is set up, check if both containers are running using command docker ps
 
@@ -28,17 +28,18 @@ Kafka is highly used in mircoservices and have great value in setting up on dock
    `$ docker run --rm --network kafka-net ches/kafka \kafka-topics.sh --create --topic USER_CREATED_TOPIC --replication-factor 1 --partitions 1 --zookeeper zookeeper:2181`
 
    view list of topics:
+
    `docker run --rm --network kafka-net ches/kafka \kafka-topics.sh --list --zookeeper zookeeper:2181`
 
 6. In separate terminal, use the below command to start the producer console. Issue below command to produce message to the “USER_CREATED_TOPIC” topic (created in above step):
 
-`$ docker run --rm --interactive --network kafka-net ches/kafka \kafka-console-producer.sh --topic USER_CREATED_TOPIC --broker-list kafka:9092`
+  `$ docker run --rm --interactive --network kafka-net ches/kafka \kafka-console-producer.sh --topic USER_CREATED_TOPIC --broker-list kafka:9092`
 
 The terminal will wait for our input so enter some message and proceed
 
 7. In another terminal, start the consumer console and see the message is displayed
 
-`$ docker run --rm --network kafka-net ches/kafka \kafka-console-consumer.sh --topic USER_CREATED_TOPIC --from-beginning --bootstrap-server kafka:9092`
+   `$ docker run --rm --network kafka-net ches/kafka \kafka-console-consumer.sh --topic USER_CREATED_TOPIC --from-beginning --bootstrap-server kafka:9092`
 
 The output on the terminal should be similar to the messages in the producer window
 
